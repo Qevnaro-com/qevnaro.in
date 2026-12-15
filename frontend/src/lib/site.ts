@@ -24,7 +24,7 @@ export const site = {
     // Only profiles that are confirmed to exist get a default. Set the others in .env when they are live:
     // listing a profile that does not exist weakens the entity data search engines and AI assistants rely on.
     linkedin: (env.VITE_SOCIAL_LINKEDIN as string | undefined) || '',
-    instagram: (env.VITE_SOCIAL_INSTAGRAM as string | undefined) || 'https://www.instagram.com/qevnaro/',
+    instagram: (env.VITE_SOCIAL_INSTAGRAM as string | undefined) || 'https://www.instagram.com/qevnaro.in/',
     x: (env.VITE_SOCIAL_X as string | undefined) || '',
     youtube: (env.VITE_SOCIAL_YOUTUBE as string | undefined) || '',
   },
