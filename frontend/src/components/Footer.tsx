@@ -42,7 +42,7 @@ function Wordmark() {
     <div ref={ref} className="overflow-hidden border-t border-line" aria-hidden="true">
       <motion.p
         style={{ y }}
-        className="container-x select-none whitespace-nowrap pb-2 pt-6 text-center font-display text-[clamp(4.5rem,21vw,21rem)] font-semibold leading-[0.8] tracking-[-0.07em] text-brand-navy"
+        className="container-x select-none whitespace-nowrap pb-2 pt-4 text-center font-display text-[clamp(2.5rem,13.5vw,11.5rem)] font-semibold leading-[0.84] tracking-[-0.06em] text-brand-navy sm:pt-5"
       >
         Qevnaro<span className="text-brand-blue">.</span>
       </motion.p>
@@ -70,7 +70,7 @@ export const Footer: React.FC = () => {
         </div>
       )}
 
-      <div className="container-x grid gap-12 py-16 lg:grid-cols-12 lg:gap-10">
+      <div className="container-x grid gap-8 py-10 sm:gap-12 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:py-16">
         <div className="lg:col-span-4">
           <Link to="/" aria-label="Qevnaro home" className="inline-flex">
             <QevnaroLogo tone="light" markSize={34} />

@@ -25,15 +25,15 @@ export const FinalCTA: React.FC<{ heading?: string; accent?: string; body?: stri
         <path d={QEVNARO_CHEVRON_PATH} fill="#fff" />
       </svg>
 
-      <div className="container-x relative py-28 sm:py-36 lg:py-44">
+      <div className="container-x relative py-20 sm:py-28">
         <Reveal><Eyebrow tone="light">Let&apos;s talk</Eyebrow></Reveal>
-        <SplitHeading as="h2" text={heading} accent={accent} className="t-display mt-6 max-w-5xl text-white" />
+        <SplitHeading as="h2" text={heading} accent={accent} className="t-h1 mt-5 max-w-3xl text-white" />
         <span id="cta-heading" className="sr-only">Start a project with Qevnaro</span>
         <Reveal delay={0.15}>
-          <p className="t-lead mt-7 max-w-xl text-white/75">{body}</p>
+          <p className="t-lead mt-5 max-w-xl text-white/75">{body}</p>
         </Reveal>
         <Reveal delay={0.25}>
-          <div className="mt-11 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Magnetic>
               <Button to="/contact" variant="light" size="lg" className="w-full sm:w-auto">Start your project</Button>
             </Magnetic>

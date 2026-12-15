@@ -56,3 +56,28 @@ const get3DCapable = () => {
 export function useCanUse3D() {
   return useSyncExternalStore(subscribe3DCapable, get3DCapable, () => false);
 }
+
+let active3DViews = 0;
+const viewListeners = new Set<() => void>();
+const notifyViewListeners = () => viewListeners.forEach((l) => l());
+
+/** Tracks mounted on-screen 3D <View>s so SceneRoot pauses when zero views are visible. */
+export function registerActive3DView() {
+  active3DViews += 1;
+  notifyViewListeners();
+  return () => {
+    active3DViews = Math.max(0, active3DViews - 1);
+    notifyViewListeners();
+  };
+}
+
+export function useHasActive3DViews() {
+  return useSyncExternalStore(
+    (cb) => {
+      viewListeners.add(cb);
+      return () => viewListeners.delete(cb);
+    },
+    () => active3DViews > 0,
+    () => false,
+  );
+}

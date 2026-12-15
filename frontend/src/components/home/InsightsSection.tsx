@@ -28,12 +28,15 @@ export const InsightsSection: React.FC = () => {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid gap-x-10 border-t border-line-strong md:grid-cols-3">
+        <div className="mt-14 grid gap-6 border-t border-line-strong pt-8 md:grid-cols-3">
           {items.map((a, i) => (
             <Reveal key={a.slug} delay={i * 0.07}>
-              <Link to={`/insights/${a.slug}`} className="group flex h-full flex-col border-b border-line py-8 md:border-b-0">
+              <Link
+                to={`/insights/${a.slug}`}
+                className="group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface/65 p-6 transition-[border-color,background-color,box-shadow] duration-300 hover:border-line-strong hover:bg-surface hover:shadow-[0_24px_48px_-36px_rgba(12,29,72,0.28)]"
+              >
                 <div className="flex items-center justify-between">
-                  <span className="t-micro text-brand-sky">{a.category}</span>
+                  <span className="t-micro rounded-full border border-line bg-canvas px-2.5 py-1 text-brand-sky">{a.category}</span>
                   <ArrowUpRight className="h-4 w-4 text-fg-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-blue" />
                 </div>
                 <h3 className="t-h3 mt-5 text-fg">

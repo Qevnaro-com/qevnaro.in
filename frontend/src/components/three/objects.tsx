@@ -1,14 +1,15 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
-import { Environment, Lightformer, PerspectiveCamera, RoundedBox, View } from '@react-three/drei';
+import { PerspectiveCamera, RoundedBox, View } from '@react-three/drei';
+import { registerActive3DView } from '../../lib/service3d';
 
 export type ObjectKind = 'build' | 'grow' | 'brand' | 'automate';
 
 const BLUE = '#3175FE';
 const NAVY = '#0C1D48';
 
-const glass = { color: '#e6ecfa', roughness: 0.06, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.05, transparent: true, opacity: 0.62 } as const;
+const glass = { color: '#e6ecfa', roughness: 0.14, metalness: 0.12, transparent: true, opacity: 0.64 } as const;
 
 /** Follows the pointer gently, so every object feels alive under the cursor. */
 function useTilt(strength = 0.35) {
@@ -40,8 +41,8 @@ function Build() {
       <group rotation={[-0.5, 0.65, 0]}>
         {[0, 1, 2, 3].map((i) => (
           <group key={i} ref={(g) => { layers.current[i] = g; }}>
-            <RoundedBox args={[2.2, 0.06, 1.5]} radius={0.03} smoothness={3}>
-              <meshPhysicalMaterial {...glass} color={i === 3 ? '#ffffff' : '#e6ecfa'} opacity={i === 3 ? 0.95 : 0.55} />
+            <RoundedBox args={[2.2, 0.06, 1.5]} radius={0.03} smoothness={2}>
+              <meshStandardMaterial {...glass} color={i === 3 ? '#ffffff' : '#e6ecfa'} opacity={i === 3 ? 0.95 : 0.55} />
             </RoundedBox>
             {/* interface blocks on each layer */}
             <mesh position={[-0.55, 0.04, -0.45]}>
@@ -71,8 +72,8 @@ function Grow() {
     [],
   );
   const curve = useMemo(() => new THREE.CatmullRomCurve3(pts, false, 'centripetal'), [pts]);
-  const tube = useMemo(() => new THREE.TubeGeometry(curve, 160, 0.06, 12, false), [curve]);
-  const mat = useRef<THREE.MeshPhysicalMaterial>(null);
+  const tube = useMemo(() => new THREE.TubeGeometry(curve, 80, 0.06, 10, false), [curve]);
+  const mat = useRef<THREE.MeshStandardMaterial>(null);
   const marker = useRef<THREE.Mesh>(null);
   useFrame(({ clock }) => {
     const t = clock.elapsedTime;
@@ -85,15 +86,15 @@ function Grow() {
       {pts.map((p, i) => (
         <mesh key={i} position={[p.x, (p.y - 1.25) / 2, -0.25]}>
           <boxGeometry args={[0.22, p.y + 1.25, 0.22]} />
-          <meshPhysicalMaterial {...glass} opacity={0.4} />
+          <meshStandardMaterial {...glass} opacity={0.4} />
         </mesh>
       ))}
       <mesh geometry={tube}>
-        <meshPhysicalMaterial ref={mat} color={BLUE} emissive={BLUE} emissiveIntensity={0.3} roughness={0.25} metalness={0.2} clearcoat={1} />
+        <meshStandardMaterial ref={mat} color={BLUE} emissive={BLUE} emissiveIntensity={0.3} roughness={0.22} metalness={0.22} />
       </mesh>
       <mesh ref={marker}>
-        <sphereGeometry args={[0.12, 32, 32]} />
-        <meshPhysicalMaterial color="#ffffff" roughness={0.1} clearcoat={1} />
+        <sphereGeometry args={[0.12, 20, 20]} />
+        <meshStandardMaterial color="#ffffff" roughness={0.14} metalness={0.1} />
       </mesh>
     </group>
   );
@@ -113,14 +114,14 @@ function Brand() {
     <group ref={tilt}>
       <mesh ref={hex} rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[1.35, 1.35, 0.42, 6, 1]} />
-        <meshPhysicalMaterial {...glass} opacity={0.5} />
+        <meshStandardMaterial {...glass} opacity={0.5} />
       </mesh>
       <mesh ref={core}>
-        <icosahedronGeometry args={[0.55, 4]} />
-        <meshPhysicalMaterial color={BLUE} roughness={0.15} metalness={0.2} clearcoat={1} emissive={BLUE} emissiveIntensity={0.15} />
+        <icosahedronGeometry args={[0.55, 2]} />
+        <meshStandardMaterial color={BLUE} roughness={0.18} metalness={0.25} emissive={BLUE} emissiveIntensity={0.15} />
       </mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[1.75, 0.012, 8, 120]} />
+        <torusGeometry args={[1.75, 0.012, 8, 72]} />
         <meshBasicMaterial color={NAVY} transparent opacity={0.35} />
       </mesh>
     </group>
@@ -145,17 +146,17 @@ function Automate() {
   return (
     <group ref={tilt}>
       <mesh>
-        <sphereGeometry args={[0.42, 48, 48]} />
-        <meshPhysicalMaterial color={NAVY} roughness={0.2} metalness={0.4} clearcoat={1} />
+        <sphereGeometry args={[0.42, 24, 24]} />
+        <meshStandardMaterial color={NAVY} roughness={0.2} metalness={0.4} />
       </mesh>
       <mesh>
-        <sphereGeometry args={[0.6, 48, 48]} />
-        <meshPhysicalMaterial {...glass} opacity={0.35} />
+        <sphereGeometry args={[0.6, 24, 24]} />
+        <meshStandardMaterial {...glass} opacity={0.35} />
       </mesh>
       {rings.map((ring, i) => (
         <group key={i} rotation={ring.tilt as unknown as [number, number, number]}>
           <mesh>
-            <torusGeometry args={[ring.r, 0.008, 8, 160]} />
+            <torusGeometry args={[ring.r, 0.008, 6, 72]} />
             <meshBasicMaterial color={NAVY} transparent opacity={0.3} />
           </mesh>
           <group ref={(g) => { orbits.current[i] = g; }}>
@@ -163,8 +164,8 @@ function Automate() {
               const a = (k / ring.n) * Math.PI * 2;
               return (
                 <mesh key={k} position={[Math.cos(a) * ring.r, Math.sin(a) * ring.r, 0]}>
-                  <sphereGeometry args={[k === 0 ? 0.13 : 0.09, 24, 24]} />
-                  <meshPhysicalMaterial color={k === 0 ? BLUE : '#ffffff'} roughness={0.15} clearcoat={1} emissive={k === 0 ? BLUE : '#000000'} emissiveIntensity={0.3} />
+                  <sphereGeometry args={[k === 0 ? 0.13 : 0.09, 16, 16]} />
+                  <meshStandardMaterial color={k === 0 ? BLUE : '#ffffff'} roughness={0.16} metalness={0.12} emissive={k === 0 ? BLUE : '#000000'} emissiveIntensity={0.3} />
                 </mesh>
               );
             })}
@@ -180,17 +181,14 @@ const OBJECTS: Record<ObjectKind, React.FC> = { build: Build, grow: Grow, brand:
 /** A 3D object drawn into the shared canvas, inside this element's rectangle. */
 export default function ObjectView({ kind, className = '' }: { kind: ObjectKind; className?: string }) {
   const Obj = OBJECTS[kind];
+  useEffect(() => registerActive3DView(), []);
   return (
     <View className={className}>
       <PerspectiveCamera makeDefault position={[0, 0, 6]} fov={32} />
-      <hemisphereLight args={['#ffffff', '#e8e5db', 1.2]} />
-      <directionalLight position={[3, 5, 4]} intensity={1.6} />
-      <directionalLight position={[-4, -2, 2]} intensity={0.5} color="#cfdcff" />
-      <Environment resolution={128} frames={1}>
-        <Lightformer form="rect" intensity={3} position={[-4, 3, 4]} scale={[6, 4, 1]} />
-        <Lightformer form="rect" intensity={1.5} position={[0, 6, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[8, 8, 1]} />
-        <Lightformer form="ring" intensity={2} position={[4, 0, 3]} scale={2} color="#cfdcff" />
-      </Environment>
+      <hemisphereLight args={['#ffffff', '#e8e5db', 1.5]} />
+      <directionalLight position={[3, 5, 4]} intensity={1.9} color="#ffffff" />
+      <directionalLight position={[-4, -2, 3]} intensity={0.85} color="#cfdcff" />
+      <directionalLight position={[0, 4, -4]} intensity={0.6} color="#e8f0ff" />
       <Obj />
     </View>
   );

@@ -32,7 +32,9 @@ export const FAQSection: React.FC = () => (
         </div>
       </div>
       <Reveal className="lg:col-span-8">
-        <Accordion items={GLOBAL_FAQS} />
+        <div className="rounded-[var(--radius-lg)] border border-line bg-canvas/55 px-4 sm:px-8">
+          <Accordion items={GLOBAL_FAQS} mobileLimit={6} />
+        </div>
       </Reveal>
     </div>
   </section>

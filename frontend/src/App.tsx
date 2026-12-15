@@ -79,15 +79,21 @@ const SERVICE_PAGES: Record<string, ReturnType<typeof lazy>> = {
   'cloud-devops': lazy(() => import('./pages/services/CloudDevops')),
 };
 
-/** Inertial smooth scrolling (disabled for reduced-motion users). */
+/** Inertial smooth scrolling on fine-pointer desktops only (phones keep native 120Hz scroll). */
 function SmoothScroll() {
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const lenis = new Lenis({ lerp: 0.09, anchors: true });
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(pointer: coarse)').matches
+    ) {
+      return;
+    }
+    const lenis = new Lenis({ lerp: 0.14, wheelMultiplier: 1.0, smoothWheel: true, anchors: true });
     let raf = 0;
     const loop = (t: number) => {
-      lenis.raf(t);
       raf = requestAnimationFrame(loop);
+      if (document.hidden) return;
+      lenis.raf(t);
     };
     raf = requestAnimationFrame(loop);
     return () => {

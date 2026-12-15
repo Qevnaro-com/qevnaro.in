@@ -16,8 +16,18 @@ void main(){
  vec2 q=vec2(fbm(p+vec2(0.,tt)),fbm(p+vec2(5.2,1.3)-tt));
  float f=fbm(p+2.2*q+m*.25);
  vec3 a,b,c;
- if(dark>.5){a=vec3(.047,.114,.282);b=vec3(.16,.36,.92);c=vec3(.02,.05,.14);}
- else{a=vec3(.98,.98,.968);b=vec3(.78,.85,.99);c=vec3(.94,.92,.88);}
+ if(dark>.5){
+  a=vec3(.047,.114,.282);b=vec3(.16,.36,.92);c=vec3(.02,.05,.14);
+  float ridge=1.-abs(2.*f-1.);
+  float crest=smoothstep(.76,.97,ridge);
+  vec3 col=mix(a,b,smoothstep(.38,.88,f));
+  col=mix(col,c,smoothstep(.5,1.,q.y)*.55);
+  col=mix(col,vec3(.34,.62,1.),crest*.38);
+  col+=(h(gl_FragCoord.xy+t)-.5)*(2./255.);
+  gl_FragColor=vec4(col,1.);
+  return;
+ }
+ a=vec3(.98,.98,.968);b=vec3(.78,.85,.99);c=vec3(.94,.92,.88);
  vec3 col=mix(a,b,smoothstep(.42,.9,f));
  col=mix(col,c,smoothstep(.5,1.,q.y)*.55);
  col+=(h(gl_FragCoord.xy+t)-.5)*(2./255.);

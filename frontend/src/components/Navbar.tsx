@@ -8,6 +8,7 @@ import { SERVICE_GROUPS, SERVICE_SHORT } from '../data/services';
 import { industries } from '../data/industries';
 import { DUR, EASE } from '../lib/motion';
 import { openCommandMenu } from '../lib/command';
+import { site } from '../lib/site';
 
 type Panel = 'services' | 'industries' | null;
 
@@ -107,6 +108,35 @@ export const Navbar: React.FC = () => {
           </nav>
 
           <div className="flex items-center gap-1.5">
+            {site.social.instagram && (
+              <a
+                href={site.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Qevnaro on Instagram"
+                title="Instagram"
+                className="group relative inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-full text-fg-soft transition-all duration-300 hover:scale-105 hover:border-transparent hover:text-white hover:shadow-[0_8px_20px_-6px_rgba(214,36,159,0.65)] focus-visible:border-transparent focus-visible:text-white md:h-9 md:w-9 md:border md:border-line md:bg-surface/75"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285AEB_90%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                />
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:scale-105"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
+            )}
             <button
               type="button"
               onClick={openCommandMenu}

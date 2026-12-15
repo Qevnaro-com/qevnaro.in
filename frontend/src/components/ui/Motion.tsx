@@ -11,6 +11,7 @@ import {
   useVelocity,
   wrap,
 } from 'framer-motion';
+import { useMedia } from '../../lib/useVisible';
 
 /* ───────────────────────────── Custom cursor ───────────────────────────── */
 
@@ -79,7 +80,7 @@ export const Cursor: React.FC = () => {
   }, [on, x, y]);
 
   if (!on) return null;
-  const size = label ? 88 : hot ? 46 : 30;
+  const scale = label ? 1 : hot ? 0.52 : 0.34;
   return (
     <div className="pointer-events-none fixed inset-0 z-[9980]" aria-hidden="true">
       <motion.div style={{ x, y }} className="absolute left-0 top-0">
@@ -87,10 +88,10 @@ export const Cursor: React.FC = () => {
       </motion.div>
       <motion.div style={{ x: rx, y: ry }} className="absolute left-0 top-0">
         <motion.span
-          animate={{ width: size, height: size, x: -size / 2, y: -size / 2 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-          className={`grid place-items-center rounded-full border ${
-            label ? 'border-brand-navy bg-brand-navy text-white' : 'border-brand-navy/40'
+          animate={{ scale }}
+          transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+          className={`-ml-11 -mt-11 grid h-[88px] w-[88px] place-items-center rounded-full border-2 will-change-transform ${
+            label ? 'border-brand-navy bg-brand-navy text-white' : 'border-brand-navy/45'
           }`}
         >
           {label && <span className="t-micro text-[10px] text-white">{label}</span>}
@@ -130,6 +131,9 @@ export const VelocityMarquee: React.FC<{ items: string[]; baseSpeed?: number; cl
   baseSpeed = 2.4,
   className = '',
 }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(containerRef, { margin: '120px' });
+  const reduced = useMedia('(prefers-reduced-motion: reduce)');
   const base = useMotionValue(0);
   const { scrollY } = useScroll();
   const velocity = useVelocity(scrollY);
@@ -139,7 +143,7 @@ export const VelocityMarquee: React.FC<{ items: string[]; baseSpeed?: number; cl
   const dir = useRef(1);
 
   useAnimationFrame((_, delta) => {
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!inView || reduced) return;
     let move = dir.current * baseSpeed * (delta / 1000);
     const f = factor.get();
     if (f < 0) dir.current = -1;
@@ -162,8 +166,8 @@ export const VelocityMarquee: React.FC<{ items: string[]; baseSpeed?: number; cl
   );
 
   return (
-    <div className={`overflow-hidden whitespace-nowrap ${className}`} aria-hidden="true">
-      <motion.div style={{ x }} className="flex w-max">
+    <div ref={containerRef} className={`overflow-hidden whitespace-nowrap ${className}`} aria-hidden="true">
+      <motion.div style={{ x }} className="flex w-max will-change-transform">
         {row}
         {row}
       </motion.div>

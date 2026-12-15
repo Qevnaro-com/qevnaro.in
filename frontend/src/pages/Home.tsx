@@ -26,7 +26,7 @@ export const Home: React.FC = () => (
     <ProofStrip />
     <VelocityMarquee
       items={['Websites', 'Mobile apps', 'E-commerce', 'SEO & GEO', 'Performance marketing', 'Branding', 'AI automation']}
-      className="border-b border-line bg-canvas py-8 font-display text-[clamp(3rem,9vw,8.5rem)] font-medium leading-none tracking-[-0.045em] text-fg"
+      className="border-b border-line bg-canvas py-5 font-display text-[clamp(1.5rem,3vw,2.65rem)] font-medium leading-none tracking-[-0.03em] text-fg/90"
     />
     <Manifesto />
     <ServicesBento />

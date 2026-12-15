@@ -1,16 +1,19 @@
 import { Canvas } from '@react-three/fiber';
 import { View } from '@react-three/drei';
+import { useHasActive3DViews } from '../../lib/service3d';
 
 /**
  * One fixed, transparent WebGL canvas for the whole site. Every small 3D object on a page is a
- * drei <View> that draws into this canvas inside its own DOM rectangle, so a page with many
- * objects still uses a single WebGL context. Sits under the header and ignores the pointer.
+ * drei <View> that draws into this canvas inside its own DOM rectangle, and pauses (`frameloop="never"`)
+ * whenever zero views are visible on screen.
  */
 export default function SceneRoot() {
+  const active = useHasActive3DViews();
   return (
     <Canvas
       flat
-      dpr={[1, 1.5]}
+      frameloop={active ? 'always' : 'never'}
+      dpr={[1, 1.35]}
       gl={{ alpha: true, antialias: true, powerPreference: 'high-performance', stencil: false }}
       eventSource={document.getElementById('root') ?? undefined}
       eventPrefix="client"

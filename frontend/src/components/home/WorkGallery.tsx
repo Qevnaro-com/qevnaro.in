@@ -12,11 +12,11 @@ const Panel: React.FC<{ p: Project; i: number }> = ({ p, i }) => (
   <article className="grid w-full shrink-0 items-center gap-10 lg:w-[82vw] lg:max-w-[1180px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
     <div>
       <div className="flex items-center gap-4">
-        <span className="serif-accent text-5xl leading-none text-brand-blue">{String(i + 1).padStart(2, '0')}</span>
+        <span className="serif-accent text-4xl leading-none text-brand-blue">{String(i + 1).padStart(2, '0')}</span>
         <span className="h-px w-10 bg-line-strong" />
         <span className="t-micro text-fg-muted">{p.industry} · {p.category}</span>
       </div>
-      <h3 className="t-h1 mt-6 text-fg">{p.name}</h3>
+      <h3 className="t-h2 mt-5 text-fg">{p.name}</h3>
       <p className="t-lead mt-4 max-w-md text-fg-soft">{p.tagline}</p>
       <ul className="mt-6 flex flex-wrap gap-2">
         {p.services.slice(0, 4).map((s) => (
@@ -35,12 +35,16 @@ const Panel: React.FC<{ p: Project; i: number }> = ({ p, i }) => (
       </div>
     </div>
 
-    <div className="relative pb-10 pl-8 sm:pl-14">
-      <BrowserFrame src={p.shots.desktop[0]} alt={`${p.name} website, home page`} url={p.host} />
+    <div className="relative pb-6 pl-4 sm:pb-10 sm:pl-14">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(ellipse_at_55%_45%,rgba(49,117,254,0.08),transparent_68%)]"
+      />
+      <BrowserFrame src={p.shots.desktop[0]} alt={`${p.name} website, home page`} url={p.host} className="relative" />
       <PhoneFrame
         src={p.shots.mobile}
         alt={`${p.name} on a phone`}
-        className="absolute bottom-0 left-0 w-[26%] min-w-[92px] max-w-[180px]"
+        className="absolute bottom-0 left-0 w-[25%] min-w-[78px] max-w-[180px]"
       />
     </div>
   </article>
@@ -70,14 +74,14 @@ export const WorkGallery: React.FC = () => {
   return (
     <section
       ref={section}
-      className={`relative border-t border-line bg-canvas ${desktop ? 'h-[320vh]' : 'section-y'}`}
+      className={`relative border-t border-line bg-canvas ${desktop ? 'h-[240vh]' : 'section-y'}`}
       aria-labelledby="work-heading"
     >
       <div className={desktop ? 'sticky top-0 flex h-screen flex-col justify-center overflow-hidden' : ''}>
         <motion.div
           ref={track}
           style={desktop ? { x } : undefined}
-          className={desktop ? 'flex w-max items-center gap-[9vw] pl-[max(2.5rem,calc((100vw-1280px)/2+2.5rem))] pr-[12vw]' : 'container-x flex flex-col gap-20'}
+          className={desktop ? 'flex w-max items-center gap-[9vw] pl-[max(2.5rem,calc((100vw-1280px)/2+2.5rem))] pr-[12vw] will-change-transform' : 'container-x flex flex-col gap-12'}
         >
           <div className="shrink-0 lg:w-[30vw] lg:max-w-[420px]">
             <Reveal><Eyebrow>Selected work</Eyebrow></Reveal>
@@ -113,8 +117,11 @@ export const WorkGallery: React.FC = () => {
         </motion.div>
 
         {desktop && (
-          <div className="container-x absolute inset-x-0 bottom-9" aria-hidden="true">
-            <span className="relative block h-px w-full overflow-hidden bg-line-strong">
+          <div className="container-x absolute inset-x-0 bottom-9 flex items-center gap-5" aria-hidden="true">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-fg-muted">
+              01 — {String(projects.length).padStart(2, '0')}
+            </span>
+            <span className="relative block h-px flex-1 overflow-hidden bg-line-strong">
               <motion.span style={{ scaleX: scrollYProgress }} className="absolute inset-0 origin-left bg-brand-navy" />
             </span>
           </div>
